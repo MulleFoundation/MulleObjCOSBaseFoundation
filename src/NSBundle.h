@@ -33,6 +33,7 @@
 //  POSSIBILITY OF SUCH DAMAGE.
 //
 #import "import.h"
+#import <MulleObjCBundleFoundation/MulleBundle.h>
 
 
 //
@@ -42,15 +43,15 @@
 // MEMO: NSBundle is declared as MulleObjCThreadSafe, so additional methods
 //       added by subclasses must be thread safe as well.
 //
-@interface NSBundle : NSObject <MulleObjCThreadSafe>
+// NSBundle is a MulleBundle: it inherits the string free resource/locator
+// and loader core (_handle, _startAddress, _endAddress and the
+// ...UTF8String methods). This class adds the NSString/NSArray/NSDictionary
+// based conveniences (info dictionaries, localization, registration) on top.
+//
+@interface NSBundle : MulleBundle <MulleObjCThreadSafe>
 {
    // these are read only set by init
-   NSString              *_path;
    NSLock                *_lock;  // used for lazy resources
-
-   void                  *_handle;
-   void                  *_startAddress;
-   void                  *_endAddress;
 
    //
    // localization, we cache only for a single languageCode
@@ -63,7 +64,6 @@
    id                    _infoDictionary;      // lazy can be NSNull
 
 @private
-   mulle_atomic_id_t     _executablePath;      // for "already loaded" bundles
    mulle_atomic_id_t     _resourcePath;        // for "already loaded" bundles
 }
 
@@ -82,7 +82,7 @@
 - (NSString *) resourcePath;
 - (NSString *) executablePath;
 - (NSString *) bundlePath;
-- (BOOL) isLoaded;
+// -isLoaded is inherited from MulleBundle
 
 - (NSString *) pathForResource:(NSString *) name
                         ofType:(NSString *) extension;

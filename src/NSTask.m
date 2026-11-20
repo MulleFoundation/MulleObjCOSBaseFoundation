@@ -171,6 +171,18 @@
 }
 
 
+- (BOOL) isNewSession
+{
+   return( _newSession);
+}
+
+
+- (void) setNewSession:(BOOL) flag
+{
+   _newSession = flag;
+}
+
+
 - (id) standardError
 {
    if( ! _standardError)
@@ -261,7 +273,7 @@
       break;
 
    case _NSTaskIsRunning :
-      mulle_spawn_result_init( &result, NULL);
+      mulle_spawn_result_init( &result);
 
       if( mulle_spawn_wait( _taskHandle, MULLE_SPAWN_NO_TIMEOUT, &result) == -1)
          MulleObjCThrowErrnoException( @"could not wait for the task");
@@ -356,7 +368,7 @@
       break;
 
    case _NSTaskIsRunning :
-      mulle_spawn_result_init( &result, NULL);
+      mulle_spawn_result_init( &result);
 
       // zero seconds: "has it stopped by itself", and reap it if it has
       if( mulle_spawn_wait( _taskHandle, 0.0, &result) != 1)

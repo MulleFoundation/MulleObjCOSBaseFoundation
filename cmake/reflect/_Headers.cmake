@@ -80,6 +80,7 @@ src/Categories/NSString+OSBase.h
 src/Functions/NSLog.h
 src/Functions/NSPageAllocation.h
 src/Functions/NSPathUtilities.h
+src/MulleBundle+Data.h
 src/MulleObjCOSBaseFoundation.h
 src/NSBundle.h
 src/NSData+MulleMemoryMapping.h

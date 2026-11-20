@@ -41,6 +41,21 @@
 //        (use `mulle-sourcetree-to-c --unames` to list known values)
 #import <MulleObjCPlistFoundation/MulleObjCPlistFoundation.h>   // MulleObjCPlistFoundation
 
+// To remove the following dependency (headers and library) completely:
+//   `mulle-sde dependency remove MulleObjCBundleFoundation`
+// (Use 4BB9CA81-4261-487F-8641-20D73A24A1B8 instead of MulleObjCBundleFoundation, if there are duplicate entries)
+//
+// You can tweak the following #import with these commands:
+//    remove #import      : `mulle-sde dependency mark MulleObjCBundleFoundation no-header`
+//    rename              : `mulle-sde dependency|library set MulleObjCBundleFoundation include whatever.h`
+//    reorder             : `mulle-sde dependency move MulleObjCBundleFoundation <up|down>`
+//    toggle objc         : `mulle-sde dependency mark MulleObjCBundleFoundation [no-]import`
+//    toggle public       : `mulle-sde dependency mark MulleObjCBundleFoundation [no-]public`
+//    toggle optional     : `mulle-sde dependency mark MulleObjCBundleFoundation [no-]require`
+//    remove for platform : `mulle-sde dependency mark MulleObjCBundleFoundation no-platform-<uname>`
+//        (use `mulle-sourcetree-to-c --unames` to list known values)
+#import <MulleObjCBundleFoundation/MulleObjCBundleFoundation.h>   // MulleObjCBundleFoundation
+
 #ifdef __has_include
 # if __has_include( "_MulleObjCOSBaseFoundation-include.h")
 #  include "_MulleObjCOSBaseFoundation-include.h"

@@ -64,6 +64,7 @@ typedef NSInteger   NSTaskTerminationReason;
    int           _pid;
    int           _status;          // enum mulle_spawn_status, see NSTask-Private.h
    int           _terminationStatus;
+   BOOL          _newSession;      // POSIX: lead a session on the stdin tty
    void          *_taskHandle;    // struct mulle_spawn_handle *, the child itself
 }
 
@@ -90,6 +91,14 @@ typedef NSInteger   NSTaskTerminationReason;
 - (NSString *) launchPath;
 - (NSString *) currentDirectoryPath;
 - (NSDictionary *) environment;
+
+// POSIX: when YES, the child leads a new session and, if its standard input is
+// a terminal, takes that terminal as its controlling terminal. A terminal
+// emulator needs this so the shell on a pty slave has job control and a
+// foreground process group to ask about. Ignored on Windows (accepted, so code
+// that sets it stays portable). Default NO; set before -launch.
+- (BOOL) isNewSession;
+- (void) setNewSession:(BOOL) flag;
 
 @end
 

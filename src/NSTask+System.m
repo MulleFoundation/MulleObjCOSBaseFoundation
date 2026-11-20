@@ -487,7 +487,7 @@ char   **mulleNSTaskEnvironmentStrings( NSDictionary *environment, void **alloca
 #ifdef DEBUG_IO
          mulle_fprintf( stderr, "wait\n");
 #endif
-         mulle_spawn_result_init( &result, NULL);
+         mulle_spawn_result_init( &result);
          rval = mulle_spawn_wait( &handle, MULLE_SPAWN_NO_TIMEOUT, &result);
          err  = errno;
 

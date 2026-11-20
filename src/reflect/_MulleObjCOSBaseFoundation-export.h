@@ -22,6 +22,7 @@
 #import "NSLog.h"
 #import "NSPageAllocation.h"
 #import "NSPathUtilities.h"
+#import "MulleBundle+Data.h"
 #import "NSBundle.h"
 #import "NSData+MulleMemoryMapping.h"
 #import "NSDirectoryEnumerator.h"

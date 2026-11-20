@@ -246,3 +246,114 @@ ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCPlistFoundation${MULLE_FALLBACK_LIBRARY
 MulleObjCPlistFoundation")
    endif()
 endif()
+
+
+#
+# Generated from sourcetree: 4BB9CA81-4261-487F-8641-20D73A24A1B8;MulleObjCBundleFoundation;no-singlephase;
+# Disable with : `mulle-sourcetree mark MulleObjCBundleFoundation no-link`
+# Disable for this platform: `mulle-sourcetree mark MulleObjCBundleFoundation no-cmake-platform-${MULLE_UNAME}`
+# Disable for a sdk: `mulle-sourcetree mark MulleObjCBundleFoundation no-cmake-sdk-<name>`
+#
+if( COLLECT_ALL_LOAD_DEPENDENCY_LIBRARIES_AS_NAMES)
+   list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES "MulleObjCBundleFoundation")
+else()
+   if( NOT MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY)
+      foreach( _TMP_MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY_TARGET MulleObjCBundleFoundation)
+         if( TARGET ${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY_TARGET})
+            set( MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY ${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY_TARGET})
+            break()
+         endif()
+      endforeach()
+      if( NOT MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY)
+         find_library( MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY NAMES
+            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBundleFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
+            ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBundleFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
+            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBundleFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
+            ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBundleFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
+            MulleObjCBundleFoundation
+            NO_CMAKE_SYSTEM_PATH NO_SYSTEM_ENVIRONMENT_PATH NO_CMAKE_FIND_ROOT_PATH
+         )
+         if( NOT MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY AND NOT DEPENDENCY_IGNORE_SYSTEM_LIBRARIES)
+            find_library( MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY NAMES
+               ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBundleFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
+               ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBundleFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
+               ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBundleFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
+               ${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBundleFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
+               MulleObjCBundleFoundation
+            )
+         endif()
+      endif()
+      message( STATUS "MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY is ${MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY}")
+   endif()
+   if( MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY)
+         #
+         # Add MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY to ALL_LOAD_DEPENDENCY_LIBRARIES list.
+         # Disable with: `mulle-sourcetree mark MulleObjCBundleFoundation no-cmake-add`
+         #
+         if( NOT ${MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY} IN_LIST ALL_LOAD_DEPENDENCY_LIBRARIES)
+            list( APPEND ALL_LOAD_DEPENDENCY_LIBRARIES ${MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY})
+         endif()
+         #
+         # Inherit information from dependency.
+         # Encompasses: no-cmake-searchpath,no-cmake-dependency,no-cmake-loader
+         # Disable with: `mulle-sourcetree mark MulleObjCBundleFoundation no-cmake-inherit`
+         #
+         # temporarily expand CMAKE_MODULE_PATH
+         get_filename_component( _TMP_MULLE_OBJC_BUNDLE_FOUNDATION_ROOT "${MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY}" DIRECTORY)
+         get_filename_component( _TMP_MULLE_OBJC_BUNDLE_FOUNDATION_ROOT "${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_ROOT}" DIRECTORY)
+         #
+         #
+         # Search for "Definitions.cmake" and "DependenciesAndLibraries.cmake" to include.
+         # Disable with: `mulle-sourcetree mark MulleObjCBundleFoundation no-cmake-dependency`
+         #
+         foreach( _TMP_MULLE_OBJC_BUNDLE_FOUNDATION_NAME "MulleObjCBundleFoundation")
+            set( _TMP_MULLE_OBJC_BUNDLE_FOUNDATION_DIR "${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_NAME}/cmake")
+            # use explicit path to avoid "surprises"
+            if( IS_DIRECTORY "${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_DIR}")
+               list( INSERT CMAKE_MODULE_PATH 0 "${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_DIR}")
+               # we only want top level INHERIT_OBJC_DEPS, so disable them
+               if( NOT NO_INHERIT_OBJC_DEPS)
+                  set( NO_INHERIT_OBJC_DEPS OFF)
+               endif()
+               list( APPEND _TMP_INHERIT_OBJC_DEPS ${NO_INHERIT_OBJC_DEPS})
+               set( NO_INHERIT_OBJC_DEPS ON)
+               #
+               include( "${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_DIR}/DependenciesAndLibraries.cmake" OPTIONAL)
+               #
+               list( GET _TMP_INHERIT_OBJC_DEPS -1 NO_INHERIT_OBJC_DEPS)
+               list( REMOVE_AT _TMP_INHERIT_OBJC_DEPS -1)
+               list( REMOVE_ITEM CMAKE_MODULE_PATH "${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_DIR}")
+               #
+               unset( MULLE_OBJC_BUNDLE_FOUNDATION_DEFINITIONS)
+               unset( MULLE_OBJC_BUNDLE_FOUNDATION_RENDEZVOUS_GLOBALS)
+               include( "${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+               list( APPEND INHERITED_DEFINITIONS ${MULLE_OBJC_BUNDLE_FOUNDATION_DEFINITIONS})
+               include( "${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_DIR}/Definitions.cmake" OPTIONAL)
+               list( APPEND RENDEZVOUS_GLOBALS ${MULLE_OBJC_BUNDLE_FOUNDATION_RENDEZVOUS_GLOBALS})
+               break()
+            else()
+               message( STATUS "${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_DIR} not found")
+            endif()
+         endforeach()
+         #
+         # Search for "MulleObjCDeps+<name>.h" in include directory.
+         # Disable with: `mulle-sourcetree mark MulleObjCBundleFoundation no-cmake-loader`
+         #
+         if( NOT NO_INHERIT_OBJC_DEPS)
+            foreach( _TMP_MULLE_OBJC_BUNDLE_FOUNDATION_NAME "MulleObjCBundleFoundation")
+               set( _TMP_MULLE_OBJC_BUNDLE_FOUNDATION_FILE "${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_ROOT}/include/${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_NAME}/MulleObjCDeps+${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_NAME}.h")
+               if( EXISTS "${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_FILE}")
+                  list( APPEND INHERITED_OBJC_DEPS ${_TMP_MULLE_OBJC_BUNDLE_FOUNDATION_FILE})
+                  break()
+               endif()
+            endforeach()
+         endif()
+   else()
+      # Disable with: `mulle-sourcetree mark MulleObjCBundleFoundation no-require-link`
+      message( SEND_ERROR "MULLE_OBJC_BUNDLE_FOUNDATION_LIBRARY was not found in ${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBundleFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_PREFERRED_LIBRARY_SUFFIX}
+${MULLE_PREFERRED_LIBRARY_PREFIX}MulleObjCBundleFoundation${MULLE_PREFERRED_LIBRARY_SUFFIX}
+${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBundleFoundation${CMAKE_DEBUG_POSTFIX}${MULLE_FALLBACK_LIBRARY_SUFFIX}
+${MULLE_FALLBACK_LIBRARY_PREFIX}MulleObjCBundleFoundation${MULLE_FALLBACK_LIBRARY_SUFFIX}
+MulleObjCBundleFoundation")
+   endif()
+endif()

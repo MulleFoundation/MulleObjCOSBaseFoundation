@@ -23,6 +23,7 @@ src/Categories/NSString+CString.m
 src/Categories/NSString+OSBase.m
 src/Functions/NSPageAllocation.m
 src/Functions/NSPathUtilities.m
+src/MulleBundle+Data.m
 src/NSBundle.m
 src/NSData+MulleMemoryMapping.m
 src/NSDirectoryEnumerator.m

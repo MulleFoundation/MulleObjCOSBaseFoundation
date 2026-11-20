@@ -36,6 +36,7 @@
 
 #define MULLE_OBJC_OS_BASE_FOUNDATION_VERSION   MULLE_OBJC_FOUNDATION_VERSION
 
+#import "MulleBundle+Data.h"
 #import "NSBundle.h"
 #import "NSDirectoryEnumerator.h"
 #import "NSFileHandle.h"

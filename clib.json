@@ -36,6 +36,8 @@
       "src/generic/import.h",
       "src/generic/include-private.h",
       "src/generic/include.h",
+      "src/MulleBundle+Data.h",
+      "src/MulleBundle+Data.m",
       "src/MulleObjCDeps+MulleObjCOSBaseFoundation.m",
       "src/MulleObjCOSBaseFoundation.h",
       "src/NSBundle-Private.h",
@@ -82,6 +84,7 @@
    "dependencies" : {
       "MulleFoundation/MulleObjCStandardFoundation": "*",
       "MulleFoundation/MulleObjCPlistFoundation": "*",
-      "mulle-objc/mulle-objc-tools": "*"
+      "mulle-objc/mulle-objc-tools": "*",
+      "MulleFoundation/MulleObjCBundleFoundation": "*"
    }
 }

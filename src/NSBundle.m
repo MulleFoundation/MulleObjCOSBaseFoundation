@@ -51,7 +51,7 @@
 
 // std-c and dependencies
 #import <MulleObjC/NSDebug.h>
-#include <dlfcn.h>
+#include <stdlib.h>
 
 
 MULLE_OBJC_OS_BASE_FOUNDATION_GLOBAL_VAR
@@ -224,7 +224,7 @@ void       (*NSBundleDeregisterBundleWithPath)( NSBundle *bundle, NSString *path
    //
    // But that doesn't work for the mainbundle... and .so so maybe not
    //
-   //if( flag && ! isDir && ! [[self class] isBundleFilesystemExtension:[_path pathExtension]])
+   //if( flag && ! isDir && ! [[self class] isBundleFilesystemExtension:[[self bundlePath] pathExtension]])
    //   flag = NO;
 
    if( ! flag)
@@ -237,14 +237,18 @@ void       (*NSBundleDeregisterBundleWithPath)( NSBundle *bundle, NSString *path
 
    if( libInfo)
    {
-      MulleObjCAtomicIdSetCopy( &_executablePath, libInfo->path);
+      if( libInfo->path)
+         [self setExecutablePathUTF8String:(char *) [libInfo->path fileSystemRepresentation]];
       _startAddress   = libInfo->start;
       _endAddress     = libInfo->end;
       _handle         = libInfo->handle;
    }
 
-   _path = [fullPath copy];
    _lock = [NSLock new];
+
+   // seed the inherited string core with the canonicalized path. This is the
+   // single source of truth, -bundlePath derives the NSString from it
+   [self setPathUTF8String:(char *) [fullPath fileSystemRepresentation]];
 
    return( self);
 }
@@ -273,8 +277,8 @@ void       (*NSBundleDeregisterBundleWithPath)( NSBundle *bundle, NSString *path
       if( ! self)
          return( self);
 
-      // use properly canonicalized _path for second check
-      bundle = (*NSBundleGetOrRegisterBundleWithPath)( self, _path);
+      // use properly canonicalized path for second check
+      bundle = (*NSBundleGetOrRegisterBundleWithPath)( self, [self bundlePath]);
       if( bundle == self)
       {
          return( self);
@@ -299,9 +303,12 @@ void       (*NSBundleDeregisterBundleWithPath)( NSBundle *bundle, NSString *path
 
 - (void) finalize
 {
+   NSString   *path;
+
    [self unloadBundle]; // sets handle to NULL
-   if( _path)
-      (*NSBundleDeregisterBundleWithPath)( self, _path);
+   path = [self bundlePath];
+   if( path)
+      (*NSBundleDeregisterBundleWithPath)( self, path);
 
    [super finalize];
 }
@@ -309,8 +316,6 @@ void       (*NSBundleDeregisterBundleWithPath)( NSBundle *bundle, NSString *path
 
 - (void) dealloc
 {
-   [_path release];
-   MulleObjCAtomicIdRelease( &_executablePath);
    MulleObjCAtomicIdRelease( &_resourcePath);
 
    [_languageCode release];
@@ -326,14 +331,29 @@ void       (*NSBundleDeregisterBundleWithPath)( NSBundle *bundle, NSString *path
 {
    NSBundle                         *bundle;
    NSString                         *path;
+   NSString                         *executablePath;
+   char                             *c_executablePath;
    struct _MulleObjCSharedLibrary   libInfo;
 
-   libInfo.path   = [[NSProcessInfo processInfo] _executablePath];
-   NSParameterAssert( [libInfo.path length]);
+   // get the executable the string free way (inherited from MulleBundle)
+   c_executablePath = NULL;
+   if( [self respondsToSelector:@selector( _mainExecutablePathUTF8String)])
+      c_executablePath = [self _mainExecutablePathUTF8String];
+
+   if( c_executablePath)
+   {
+      executablePath = [NSString stringWithUTF8String:c_executablePath];
+      free( c_executablePath);
+   }
+   else
+      executablePath = [[NSProcessInfo processInfo] _executablePath];
+
+   NSParameterAssert( [executablePath length]);
+   libInfo.path   = executablePath;
    libInfo.start  = 0;
    libInfo.end    = 0;
    libInfo.handle = NULL;
-   path           = [self _mainBundlePathForExecutablePath:libInfo.path];
+   path           = [self _mainBundlePathForExecutablePath:executablePath];
 
    //
    // return possibly already registered bundle here
@@ -516,19 +536,19 @@ void       (*NSBundleDeregisterBundleWithPath)( NSBundle *bundle, NSString *path
 
 - (NSString *) executablePath
 {
-   NSString   *value;
+   char   *s;
 
-   value = MulleObjCAtomicIdGetLazyCopy( &_executablePath,
-                                         self,
-                                         @selector( _executablePath));
-
-   return( value);
+   s = [self executablePathUTF8String];
+   return( s ? [NSString stringWithUTF8String:s] : nil);
 }
 
 
 - (NSString *) bundlePath
 {
-   return( _path);
+   char   *s;
+
+   s = [self pathUTF8String];
+   return( s ? [NSString stringWithUTF8String:s] : nil);
 }
 
 
@@ -539,12 +559,7 @@ void       (*NSBundleDeregisterBundleWithPath)( NSBundle *bundle, NSString *path
 }
 
 
-// for all intents and purposes static linked libraries are also "loaded"
-// but we never unload them
-- (BOOL) isLoaded
-{
-   return( _handle != NULL);
-}
+// -isLoaded is inherited from MulleBundle (_handle != NULL)
 
 
 - (void) willLoad

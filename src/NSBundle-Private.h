@@ -63,6 +63,8 @@ struct _MulleObjCSharedLibrary
 - (id) _mulleInitWithPath:(NSString *) fullPath
     sharedLibraryInfo:(struct _MulleObjCSharedLibrary *) libInfo;
 
+// OS specific executable discovery (returns the NSString, called once and
+// cached into the inherited _executablePathUTF8String)
 - (NSString *) _executablePath;
 - (NSString *) _resourcePath;
 
