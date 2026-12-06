@@ -82,9 +82,8 @@
       "src/reflect/_MulleObjCOSBaseFoundation-provide.h"
    ],
    "dependencies" : {
-      "MulleFoundation/MulleObjCStandardFoundation": "*",
       "MulleFoundation/MulleObjCPlistFoundation": "*",
-      "mulle-objc/mulle-objc-tools": "*",
-      "MulleFoundation/MulleObjCBundleFoundation": "*"
+      "MulleFoundation/MulleObjCBundleFoundation": "*",
+      "mulle-objc/mulle-objc-tools": "*"
    }
 }

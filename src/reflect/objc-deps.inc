@@ -1,5 +1,6 @@
+      { @selector( MulleObjCDeps), @selector( MulleObjCBundleFoundation) },      // 3c20656f;MulleObjCDeps;50a59192;MulleObjCBundleFoundation
       { @selector( MulleObjCDeps), @selector( MulleObjCPlistFoundation) },      // 3c20656f;MulleObjCDeps;e8aa8d92;MulleObjCPlistFoundation
-      { @selector( MulleObjCDeps), @selector( MulleObjCStandardFoundation) },      // 3c20656f;MulleObjCDeps;ed704a42;MulleObjCStandardFoundation
+      { @selector( MulleBundle), @selector( Data) },      // e929ed6a;MulleBundle;f5279c53;Data
       { @selector( NSArray), @selector( OSBase) },      // 233490fe;NSArray;b8ece9a7;OSBase
       { @selector( NSArray), @selector( OSBase_Private) },      // 233490fe;NSArray;7cf4cba6;OSBase_Private
       { @selector( NSBundle), MULLE_OBJC_NO_CATEGORYID },      // c2f95c66;NSBundle;;

@@ -1,0 +1,5 @@
+inherits MulleBundle API: OK
+executable lookup: OK
+initWithPathUTF8String: OK
+path state: OK
+isLoaded (not loaded yet): OK
