@@ -28,7 +28,7 @@
 - Relationship to other libraries: a foundational component of the
   `MulleFoundation` OS line. It sits at the bottom of the stack
   `Darwin -> BSD -> Posix -> OSBase`; it is itself built on
-  `MulleObjCStandardFoundation` and `MulleObjCPlistFoundation`.
+  `MulleObjCBundleFoundation` and `MulleObjCPlistFoundation`.
 
 ## 2. Key Concepts & Design Philosophy
 
@@ -71,7 +71,7 @@
 
 All signatures below are copied verbatim from the installed headers. The
 umbrella header is `#import <MulleObjCOSBaseFoundation/MulleObjCOSBaseFoundation.h>`,
-which imports `NSBundle.h`, `NSDirectoryEnumerator.h`, `NSFileHandle.h`,
+which imports `MulleBundle+Data.h`, `NSBundle.h`, `NSDirectoryEnumerator.h`, `NSFileHandle.h`,
 `NSFileManager.h`, `NSPipe.h`, `NSProcessInfo.h`, `NSRunLoop.h`, `NSTask.h`,
 `NSUserDefaults.h`, `NSPageAllocation.h`, `NSPathUtilities.h`, and the category
 headers `NSArray+OSBase.h`, `NSCalendarDate+NSUserDefaults.h`, `NSData+OSBase.h`,
@@ -81,10 +81,14 @@ headers `NSArray+OSBase.h`, `NSCalendarDate+NSUserDefaults.h`, `NSData+OSBase.h`
 
 ### 3.1. `NSBundle.h`
 
-#### `@interface NSBundle : NSObject <MulleObjCThreadSafe>`
-Represents the running executable, a framework, or a loadable bundle. Public
-ivars: `_path`, `_lock`, `_handle`, `_startAddress`, `_endAddress`,
-`_languageCode`, `_localizedStringTables` (treat as read-only/private).
+#### `@interface NSBundle : MulleBundle <MulleObjCThreadSafe>`
+Represents the running executable, a framework, or a loadable bundle. It is a
+`MulleBundle`: it inherits the string-free resource/locator and loader core
+(`_path`, `_handle`, `_startAddress`, `_endAddress`, `-isLoaded` and the
+`...UTF8String` methods) and adds the NSString/NSArray/NSDictionary based
+conveniences (info dictionaries, localization, registration) on top. Remaining
+public ivars: `_lock`, `_languageCode`, `_localizedStringTables` (treat as
+read-only/private).
 
 - **Lifecycle / lookup:**
   - `+ (NSBundle *) mainBundle;` — bundle of the main executable.
@@ -98,7 +102,7 @@ ivars: `_path`, `_lock`, `_handle`, `_startAddress`, `_endAddress`,
   - `- (NSString *) resourcePath;`
   - `- (NSString *) executablePath;`
   - `- (NSString *) bundlePath;`
-  - `- (BOOL) isLoaded;`
+  - `- (BOOL) isLoaded;` — inherited from `MulleBundle`.
 - **Resource lookup:**
   - `- (NSString *) pathForResource:(NSString *) name ofType:(NSString *) extension;`
   - `- (NSString *) pathForResource:(NSString *) name ofType:(NSString *) extension inDirectory:(NSString *) subpath;`
@@ -335,6 +339,12 @@ the matching getters; launch/control lives in the `( Future)` category.
 - `- (NSInteger) terminationStatus;`
 - `- (id) standardError;` / `- (id) standardInput;` / `- (id) standardOutput;`
 - `- (NSArray *) arguments;` / `- (NSString *) launchPath;` / `- (NSString *) currentDirectoryPath;` / `- (NSDictionary *) environment;`
+- `- (BOOL) isNewSession;` / `- (void) setNewSession:(BOOL) flag;` — POSIX: when
+  `YES` the child leads a new session and, if its standard input is a terminal,
+  takes that terminal as its controlling terminal (a terminal emulator needs this
+  so the shell on a pty slave has job control and a foreground process group to
+  ask about). Ignored on Windows (accepted, so code that sets it stays portable).
+  Default `NO`; set before `-launch`.
 - `@interface NSTask( Future) < MulleObjCFuture>`:
   - `- (BOOL) isRunning;`
   - `- (void) interrupt;`
@@ -424,6 +434,17 @@ Domain/search-list based preferences. The application domain is loaded once at
   to a normal read into mutable data.
 
 ### 3.14. Category headers
+
+#### `MulleBundle+Data.h` — `@interface MulleBundle( Data)`
+Convenience wrappers that dress the string-free resource lookup of `MulleBundle`
+in Foundation object types; because `NSBundle` is a `MulleBundle`, it gets these
+as well. The data is served from the mapped zip/embedded archive when the bundle
+is zip-backed (zero copy, wrapped as immutable `NSData`) and otherwise read from
+the filesystem. All return `nil` if the resource is not found.
+- `- (NSData *) dataForResourceUTF8String:(char *) name ofType:(char *) extension;`
+- `- (NSData *) dataForResourceUTF8String:(char *) name ofType:(char *) extension inDirectory:(char *) subdirectory;`
+- `- (NSData *) dataForResource:(NSString *) name ofType:(NSString *) extension;`
+- `- (NSData *) dataForResource:(NSString *) name ofType:(NSString *) extension inDirectory:(NSString *) subdirectory;`
 
 #### `NSArray+OSBase.h` — `@interface NSArray( OSBase)`
 - `+ (instancetype) arrayWithContentsOfFile:(NSString *) path;`
@@ -756,14 +777,15 @@ void   store_preferences( void)
 Direct `mulle-sde` library dependencies (from
 `.mulle/etc/sourcetree/config` / `clib.json`):
 
-- `MulleObjCStandardFoundation` — the standard Objective-C foundation classes
-  this library extends.
+- `MulleObjCBundleFoundation` — provides `MulleBundle`, the string-free
+  resource/locator and loader core that `NSBundle` now subclasses (and the
+  `MulleBundle( Data)` category this library adds).
 - `MulleObjCPlistFoundation` — plist parsing, pulled in via
   `MulleObjCDeps( MulleObjCOSBaseFoundation)`.
 - `mulle-objc-tools` — build/tooling dependency (marked
   `no-all-load,no-bequeath,no-cmake-inherit,no-header,no-import,no-link`).
 
-Position in the hierarchy: the bottom OS layer, built on the standard
-foundation, with platform libraries layered on top
+Position in the hierarchy: the bottom OS layer, built on the bundle and plist
+foundations, with platform libraries layered on top
 (`Posix -> OSBase`, then `BSD -> Posix`, `Darwin -> BSD/Posix`, and the Linux,
 FreeBSD, and Windows equivalents).
