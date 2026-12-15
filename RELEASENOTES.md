@@ -1,5 +1,7 @@
 ## 0.30.0
 
+
+
 feature: rebase NSBundle on MulleBundle and add bundle data access
 
 * NSBundle is now a `MulleBundle` subclass: it inherits the string-free resource/locator and loader core `(`_path`,` ``_handle`,` ``_startAddress`,` ``_endAddress`,` `-isLoaded`, `...UTF8String` methods) while keeping the NSString/NSArray/NSDictionary conveniences on top
