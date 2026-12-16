@@ -1,58 +1,4 @@
 #
-# MulleFoundation-startup nodetype: ${MULLE_FOUNDATION__STARTUP_NODETYPE:-tar}
-#
-export MULLE_FOUNDATION__STARTUP_NODETYPE="git"
-
-
-#
-# MulleFoundation-startup url: ${MULLE_FOUNDATION__STARTUP_URL:-https://github.com/MulleFoundation/MulleFoundation-startup/archive/${MULLE_TAG}.tar.gz}
-#
-export MULLE_FOUNDATION__STARTUP_URL="https://github.com/MulleFoundation/MulleFoundation-startup.git"
-
-
-#
-# MulleFoundation-startup branch: ${MULLEFOUNDATION_STARTUP_BRANCH}
-#
-export MULLEFOUNDATION_STARTUP_BRANCH="prerelease"
-
-
-#
-# MulleFoundation nodetype: ${MULLE_FOUNDATION_NODETYPE:-tar}
-#
-export MULLE_FOUNDATION_NODETYPE="git"
-
-
-#
-# MulleFoundation url: ${MULLE_FOUNDATION_URL:-https://github.com/MulleFoundation/MulleFoundation/archive/${MULLE_TAG}.tar.gz}
-#
-export MULLE_FOUNDATION_URL="https://github.com/MulleFoundation/MulleFoundation.git"
-
-
-#
-# MulleFoundation branch: ${MULLE_FOUNDATION_BRANCH}
-#
-export MULLE_FOUNDATION_BRANCH="prerelease"
-
-
-#
-# MulleFoundationBase nodetype: ${MULLE_FOUNDATION_BASE_NODETYPE:-tar}
-#
-export MULLE_FOUNDATION_BASE_NODETYPE="git"
-
-
-#
-# MulleFoundationBase url: ${MULLE_FOUNDATION_BASE_URL:-https://github.com/MulleFoundation/MulleFoundationBase/archive/${MULLE_TAG}.tar.gz}
-#
-export MULLE_FOUNDATION_BASE_URL="https://github.com/MulleFoundation/MulleFoundationBase.git"
-
-
-#
-# MulleFoundationBase branch: ${MULLE_FOUNDATION_BASE_BRANCH}
-#
-export MULLE_FOUNDATION_BASE_BRANCH="prerelease"
-
-
-#
 # MulleObjC nodetype: ${MULLE_OBJC_NODETYPE:-tar}
 #
 export MULLE_OBJC_NODETYPE="git"
@@ -140,6 +86,24 @@ export MULLE_OBJC_PLIST_FOUNDATION_URL="https://github.com/MulleFoundation/Mulle
 # MulleObjCPlistFoundation branch: ${MULLE_OBJC_PLIST_FOUNDATION_BRANCH}
 #
 export MULLE_OBJC_PLIST_FOUNDATION_BRANCH="prerelease"
+
+
+#
+# MulleObjCStandardFoundation-startup nodetype: ${MULLE_OBJC_STANDARD_FOUNDATION__STARTUP_NODETYPE:-tar}
+#
+export MULLE_OBJC_STANDARD_FOUNDATION__STARTUP_NODETYPE="git"
+
+
+#
+# MulleObjCStandardFoundation-startup url: ${MULLE_OBJC_STANDARD_FOUNDATION__STARTUP_URL:-https://github.com/MulleFoundation/MulleObjCStandardFoundation-startup/archive/${MULLE_TAG}.tar.gz}
+#
+export MULLE_OBJC_STANDARD_FOUNDATION__STARTUP_URL="https://github.com/MulleFoundation/MulleObjCStandardFoundation-startup.git"
+
+
+#
+# MulleObjCStandardFoundation-startup branch: ${MULLE_OBJC_STANDARD_FOUNDATION__STARTUP_BRANCH}
+#
+export MULLE_OBJC_STANDARD_FOUNDATION__STARTUP_BRANCH="prerelease"
 
 
 #
